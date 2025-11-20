@@ -73,30 +73,51 @@ WBSIC/
 
 ## ⚙️ Setup & Installation
 
-### 1. Clone the repository
+### Quick Start with Docker (Recommended)
+
 ```bash
-git clone https://github.com/yourusername/wbsic.git
-cd wbsic
+# 1. Clone repository
+git clone https://github.com/yourusername/InsurancesM.git
+cd InsurancesM
+
+# 2. Copy environment template
+cp .env.example .env
+
+# 3. Start all services
+docker compose up --build
+
+# 4. Access the app
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:5000
+# Database: mongodb://admin:password@localhost:27017
 ```
 
-### 2. Setup Backend
+**For detailed Docker setup, see [DOCKER.md](./DOCKER.md)**
+
+---
+
+### Manual Setup (Development)
+
+#### Backend Setup
 ```bash
-cd server
+cd insurance-backend
 npm install
+cp .env.example .env
+npm run dev
+```
+
+#### Frontend Setup
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
 npm start
 ```
 
-### 3. Setup Frontend
-```bash
-cd client
-npm install
-npm start
-```
-
-### 4. Run with Docker
-```bash
-docker-compose up --build
-```
+**Services will run on:**
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
+- MongoDB: mongodb://localhost:27017 (if running locally)
 
 ---
 
